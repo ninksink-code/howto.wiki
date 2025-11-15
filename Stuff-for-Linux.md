@@ -1,3 +1,39 @@
+# CONSOLE MODE
+If you have issues of your machine seeming to totally lockup, the causes can generally be nailed down to a few depending on the system.
+* DESKTOP
+   * `<ctrl-F3>` will get you a full screen console, no-gui.  Then you can diagnose `dmesg` or other logs in `/var/log`
+      * `<ctrl-F1>` will get you back into the GUI
+   * Remotely login using ssh, IF you have `sshd` running.  To have `sshd` running you do the following:
+```
+sudo apt install openssh openssh-server # both client and server
+```
+   * You cannot (typically), by default in ssh configs, login remotely as root.  But you can login as an admin.
+* SERVER
+   * Every login via ssh will be a "console".  Servers typically never have a GUI interface or window manager running.
+   
+## Causes of Lockups
+* Make sure your peripherals are plugged in properly
+   * Even unplug them (usually they are USB) and replug them in.  If USB, try different ports.
+* If You suspect Video/GPU, when it locks look for weirdly drawn anomalies on the screen.  Not a lot of help but it narrows your lockup to video/gpu.
+* Video Card is bad or not seated properly.
+* Video drivers are incorrect or are buggy.
+   * You can choose to run the SW drivers versus drivers that take advantage of the GPU until you can discern the issue at hand.
+      * You can do this through the GUI using the **Additional Drivers** interface (or command line)
+         * GUI way
+            * open “Software and Updates“. You can also directly open “Additional Drivers”
+            * choose between *nouveau*(SW drivers) and whatever NVidia.  Typically the proprietary or generic will work the best.
+      * To do this in the Console, you basically do
+         * `sudo apt install <driver package>`: So you can switch between `nouveau` or `nvidia`.  The **install** removes replaces the drivers from your previous choice.
+   * **AFTER** changing drivers, use `sudo reboot` IN THE CONSOLE to restart the machine so the new drivers take hold.
+* Bad memory chips, try reseating them physically.  Usually the symptoms will vary and not be as consistent as when your video drivers cause your system to wonk.
+* Bad storage:  Again, when main storage is wonky, the symptoms will typically vary
+* STORAGE IS **FULL**.  This can wreak havoc and make systems seem to be locked up when they are not, they are just slow as hell, seemingly unresponsive.  How to know?
+   * `df -vh`: look for entries that are 100% full.  CD ROMs will always be 100% full.  
+      * How to figure out what drive `/dev/???` matters, especially in dual boot systems.  `df -vH .` ... the dot will force the examination of where you in your console/terminal on the OS drive mounts.  `tmpfs` mount points you can typically ignore.  Most drives are `/dev/sd???`.
+   * what can fill storage?
+      * Log files, especially ones for service resources like webservers (apache2 typically), DB (mysql or postgresql) logs that have been configured too loosely as to logging [typically configs are tweaked for diagnosing DB issues and forgotten about after the fire-fight is over], DB files usually due to heavy transaction DBs or DBs that are being filled by bad custom code.  Images and Videos can eat up tons of space, especially videos... LLDbs or LL Data stores.
+
+      
 # DMESG
 `dmesg` displays kernel related events.
 * logs are in `/var/log/dmesg[.0-N]`

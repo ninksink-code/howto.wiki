@@ -60,3 +60,38 @@ This is an excellent tool to monitor resources like memory and processes and suc
 A HP derivative of `top` with tons of nice visual and other features.
 * Here are several very useful versions of `top`
    * [Other top type programs](https://www.jeffgeerling.com/blog/2025/top-10-ways-monitor-linux-console)
+
+# NETWORKING TOOLS
+* sudo apt install net-tools
+   * "ifconfig", "nslookup", "whois (ex: whois google.com see example below)"
+* "sudo apt install nmap"
+   * nmap is a nifty bad ass tool, that if a site has open ports you will know what they are (if they allow discovery).
+   * Example `whois`
+```
+whois google.com
+   Domain Name: GOOGLE.COM
+   Registry Domain ID: 2138514_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.markmonitor.com
+   Registrar URL: http://www.markmonitor.com/
+   Updated Date: 2019-09-09T15:39:04Z
+   Creation Date: 1997-09-15T04:00:00Z
+   Registry Expiry Date: 2028-09-14T04:00:00Z
+   Registrar: MarkMonitor Inc.
+   Registrar IANA ID: 292
+```
+   * Example `nmap`
+```
+nmap google.com
+Starting Nmap 7.94SVN ( https://nmap.org/ ) at 2025-11-19 18:02 EST
+Nmap scan report for google.com (142.250.217.174)
+Host is up (0.044s latency).
+Other addresses for google.com (not scanned): 2607:f8b0:4008:80b::200e
+rDNS record for 142.250.217.174: mia07s60-in-f14.1e100.net
+Not shown: 998 filtered tcp ports (no-response)
+PORT    STATE SERVICE
+80/tcp  open  http
+443/tcp open  https
+```
+      * Comes in really handy for managing multiple servers
+* `sudo apt install curl`
+   * "curl" is a super powerful tool as well. You can even make manual CLI API calls using "curl"
